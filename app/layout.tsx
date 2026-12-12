@@ -6,6 +6,7 @@ import { getCategories } from "@/lib/content";
 import { getPublicSiteSettings } from "@/lib/site-settings";
 import { Analytics } from "@vercel/analytics/next";
 import PublicSiteChrome from "@/components/PublicSiteChrome";
+import Script from "next/script";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicSiteSettings();
@@ -40,6 +41,19 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html lang="hi">
+      <head>
+        <Script id="google-tag-manager-init" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script
+          id="google-tag-manager"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-W9976B3C"
+          async
+          strategy="beforeInteractive"
+        />
+      </head>
       <body>
         <PublicSiteChrome
           categories={categories.map(({ slug, name }) => ({ slug, name }))}
